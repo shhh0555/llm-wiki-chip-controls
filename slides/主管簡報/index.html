@@ -1,0 +1,404 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>15 分鐘看懂美中晶片管制｜主管國際時事簡報</title>
+<style>
+  /* 低彩度配色 */
+  :root{
+    --bg:#F3F1EC; --paper:#FBFAF7; --ink:#2A2A28; --muted:#77746C; --line:#DAD6CC;
+    --sage:#6E7D70; --sage-l:#E3E8E2; --slate:#5D6873; --slate-l:#E2E6EA; --clay:#A2715C; --clay-l:#F0E3DC; --sand:#E8E3D8;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%;background:#1F1F1D;overflow:hidden}
+  body{font-family:"PingFang TC","Noto Sans TC","Heiti TC",system-ui,sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased}
+  #stage{position:absolute;width:1280px;height:720px;left:50%;top:50%;transform-origin:center center}
+  .slide{position:absolute;inset:0;background:var(--bg);padding:60px 84px 70px;display:none;flex-direction:column}
+  .slide.active{display:flex}
+  .eyebrow{font-size:14px;letter-spacing:.14em;color:var(--sage);font-weight:700;margin-bottom:10px}
+  h1{font-size:52px;line-height:1.25;font-weight:700}
+  h2{font-size:34px;line-height:1.3;font-weight:700;margin-bottom:22px}
+  h3{font-size:19px;font-weight:700;margin-bottom:6px}
+  p,li{font-size:19px;line-height:1.65}
+  .muted{color:var(--muted)} .small{font-size:15px;line-height:1.55}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+  .card{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:18px 20px}
+  .card p,.card li{font-size:16px;line-height:1.6}
+  .tag{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.06em;padding:2px 9px;border-radius:99px;margin-bottom:8px}
+  .fact{background:var(--sage-l);color:var(--sage)} .infer{background:var(--clay-l);color:var(--clay)} .def{background:var(--slate-l);color:var(--slate)}
+  ul.clean{list-style:none} ul.clean li{padding-left:20px;position:relative;margin-bottom:6px}
+  ul.clean li::before{content:"";position:absolute;left:2px;top:.68em;width:7px;height:7px;border-radius:2px;background:var(--sage)}
+  .foot{position:absolute;left:84px;right:84px;bottom:26px;display:flex;justify-content:space-between;font-size:12px;color:var(--muted);letter-spacing:.04em}
+  .src{font-size:12.5px;color:var(--muted);margin-top:auto;padding-top:10px}
+  .big{font-size:46px;font-weight:700;line-height:1.05}
+  .cover{justify-content:center;background:var(--paper)}
+  .rule{width:64px;height:3px;background:var(--sage);margin:26px 0}
+  table{border-collapse:collapse;width:100%;font-size:16px}
+  th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top;line-height:1.5}
+  th{font-size:13px;letter-spacing:.08em;color:var(--muted);font-weight:700}
+  svg text{font-family:"PingFang TC","Noto Sans TC",sans-serif}
+  .legend{display:flex;gap:16px;font-size:13px;color:var(--muted);margin-top:8px}
+  .legend span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+  .lf::before{background:var(--sage)} .li::before{background:var(--clay)}
+  #bar{position:fixed;left:0;bottom:0;height:3px;background:var(--sage);transition:width .25s}
+  #hint{position:fixed;right:16px;bottom:12px;font-size:12px;color:#8a877f;font-family:system-ui}
+  @media print{
+    html,body{background:#fff;overflow:visible;height:auto}
+    #stage{position:static;transform:none!important;width:auto;height:auto}
+    .slide{display:flex!important;position:relative;width:1280px;height:720px;page-break-after:always}
+    #bar,#hint{display:none}
+  }
+</style>
+</head>
+<body>
+<div id="stage">
+
+<!-- 1 封面 -->
+<section class="slide cover">
+  <div class="eyebrow">主管國際時事簡報 · 第 1 期</div>
+  <h1>15 分鐘看懂美中晶片管制：<br>供應鏈的新規則</h1>
+  <div class="rule"></div>
+  <p class="muted">資料截至 2026-11-29 ｜ 整理自 Reuters、Al Jazeera、PBS/AP 共 5 篇報導</p>
+  <p class="small muted" style="margin-top:14px">閱讀提示：<span class="tag fact">事實</span> 可在原文找到出處　<span class="tag infer">推論</span> 為整理者的判斷　<span class="tag def">名詞</span> 白話解釋</p>
+</section>
+
+<!-- 2 為什麼要在意 -->
+<section class="slide">
+  <div class="eyebrow">01 · 為什麼主管需要知道</div>
+  <h2>過去 3 週，管制已經從「新聞」變成「訂單」</h2>
+  <div class="grid3">
+    <div class="card"><span class="tag fact">事實</span><div class="big">16 nm</div><p style="margin-top:8px">台積電據報暫停中國客戶 16 奈米以下的訂單，一般只能做 28／40 奈米。</p></div>
+    <div class="card"><span class="tag fact">事實</span><div class="big">4 國</div><p style="margin-top:8px">Nvidia 據報要求夥伴暫停對馬來西亞、新加坡、泰國、印尼出貨伺服器。</p></div>
+    <div class="card"><span class="tag fact">事實</span><div class="big">+33%</div><p style="margin-top:8px">Nvidia 執行長復職當天股價開盤大漲 33%；前一週美股是 2008 年以來最糟的幾週之一。</p></div>
+  </div>
+  <p style="margin-top:26px">管制不只影響晶片大廠。<b>任何出貨到東南亞、或有中國客戶的供應鏈企業</b>，都可能被要求說清楚「貨最後到誰手上」。<span class="tag infer" style="margin-left:6px">推論</span></p>
+  <div class="src">來源：Reuters 2026-11-19、2026-11-26；PBS/AP 2026-11-23</div>
+  <div class="foot"><span>15 分鐘看懂美中晶片管制</span><span>2</span></div>
+</section>
+
+<!-- 3 三個環節 -->
+<section class="slide">
+  <div class="eyebrow">02 · 一張圖看懂</div>
+  <h2>美國同時卡住三個環節</h2>
+  <svg viewBox="0 0 1110 340" width="1110" height="340">
+    <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0L10,5L0,10z" fill="#77746C"/></marker></defs>
+    <!-- 中國需求 -->
+    <rect x="0" y="125" width="170" height="90" rx="10" fill="#2A2A28"/>
+    <text x="85" y="163" text-anchor="middle" font-size="18" font-weight="700" fill="#fff">中國 AI 企業</text>
+    <text x="85" y="188" text-anchor="middle" font-size="13" fill="#cfcac0">需要先進算力</text>
+    <!-- 三條路 -->
+    <g font-size="15">
+      <path d="M170,150 C260,150 260,55 350,55" fill="none" stroke="#77746C" stroke-width="1.6" marker-end="url(#ar)"/>
+      <path d="M170,170 L350,170" fill="none" stroke="#77746C" stroke-width="1.6" marker-end="url(#ar)"/>
+      <path d="M170,190 C260,190 260,285 350,285" fill="none" stroke="#77746C" stroke-width="1.6" marker-end="url(#ar)"/>
+      <rect x="355" y="20" width="300" height="70" rx="10" fill="#FBFAF7" stroke="#DAD6CC"/>
+      <text x="375" y="50" font-weight="700" fill="#2A2A28">① 買晶片／伺服器</text><text x="375" y="73" font-size="13" fill="#77746C">經東南亞轉手</text>
+      <rect x="355" y="135" width="300" height="70" rx="10" fill="#FBFAF7" stroke="#DAD6CC"/>
+      <text x="375" y="165" font-weight="700" fill="#2A2A28">② 遠端租算力</text><text x="375" y="188" font-size="13" fill="#77746C">租海外資料中心的 GPU</text>
+      <rect x="355" y="250" width="300" height="70" rx="10" fill="#FBFAF7" stroke="#DAD6CC"/>
+      <text x="375" y="280" font-weight="700" fill="#2A2A28">③ 自己設計、找代工</text><text x="375" y="303" font-size="13" fill="#77746C">委託台積電生產</text>
+      <!-- 管制 -->
+      <g fill="#A2715C"><rect x="680" y="38" width="16" height="34" rx="3"/><rect x="680" y="153" width="16" height="34" rx="3"/><rect x="680" y="268" width="16" height="34" rx="3"/></g>
+      <rect x="720" y="20" width="390" height="70" rx="10" fill="#F0E3DC"/>
+      <text x="740" y="50" font-weight="700" fill="#2A2A28">5 國出口須許可（11/19 生效）</text><text x="740" y="73" font-size="13" fill="#A2715C">印尼、馬來西亞、新加坡、泰國、巴西</text>
+      <rect x="720" y="135" width="390" height="70" rx="10" fill="#F0E3DC"/>
+      <text x="740" y="165" font-weight="700" fill="#2A2A28">鎖定遠端存取</text><text x="740" y="188" font-size="13" fill="#A2715C">新規目標：阻止中國企業遠端使用第三國資料中心</text>
+      <rect x="720" y="250" width="390" height="70" rx="10" fill="#F0E3DC"/>
+      <text x="740" y="280" font-weight="700" fill="#2A2A28">代工改為「預設受管制」</text><text x="740" y="303" font-size="13" fill="#A2715C">台積電據報暫停 16 奈米以下中國訂單</text>
+    </g>
+  </svg>
+  <div class="src">來源：Al Jazeera 2026-11-17；Reuters 2026-11-19。圖中三條路徑與管制措施皆為原文事實。</div>
+  <div class="foot"><span>15 分鐘看懂美中晶片管制</span><span>3</span></div>
+</section>
+
+<!-- 4 角色地圖 -->
+<section class="slide">
+  <div class="eyebrow">03 · 誰是誰</div>
+  <h2>關鍵角色地圖</h2>
+  <div class="grid3">
+    <div class="card">
+      <span class="tag def">美國政府</span>
+      <ul class="clean">
+        <li><b>BIS</b>：商務部出口管制機關，新規制定者</li>
+        <li><b>國會</b>：審議 MATCH Act、約談黃仁勳</li>
+        <li><b>司法部</b>：主導 Megaspeed 刑事調查</li>
+        <li><b>川普</b>：公開介入黃仁勳復職</li>
+      </ul>
+    </div>
+    <div class="card">
+      <span class="tag def">企業</span>
+      <ul class="clean">
+        <li><b>Nvidia</b>：AI 晶片龍頭，暫停東南亞出貨</li>
+        <li><b>台積電</b>：全球最大代工廠，暫停中國先進製程訂單</li>
+        <li><b>Dell、Supermicro</b>：伺服器組裝夥伴</li>
+        <li><b>ASML</b>：荷蘭設備商，約 20% 營收來自中國</li>
+        <li><b>Megaspeed</b>：新加坡雲端公司，涉嫌轉運</li>
+      </ul>
+    </div>
+    <div class="card">
+      <span class="tag def">國家</span>
+      <ul class="clean">
+        <li><b>中國</b>：管制目標，否認間諜指控</li>
+        <li><b>新加坡</b>：資料中心樞紐，與美方溝通</li>
+        <li><b>荷蘭</b>：ASML 母國，反對 MATCH Act</li>
+      </ul>
+    </div>
+  </div>
+  <div class="src">來源：wiki/entities/ 共 14 個實體頁，各頁皆附原文出處</div>
+  <div class="foot"><span>15 分鐘看懂美中晶片管制</span><span>4</span></div>
+</section>
+
+<!-- 5 時間軸 -->
+<section class="slide">
+  <div class="eyebrow">04 · 三週內發生了什麼</div>
+  <h2>時間軸：11 月是關鍵轉折</h2>
+  <svg viewBox="0 0 1110 330" width="1110" height="330">
+    <line x1="20" y1="165" x2="1090" y2="165" stroke="#2A2A28" stroke-width="2"/>
+    <g font-size="14">
+      <!-- 上方 -->
+      <circle cx="70" cy="165" r="7" fill="#A2715C"/><line x1="70" y1="158" x2="70" y2="70" stroke="#DAD6CC"/>
+      <text x="70" y="38" text-anchor="middle" font-weight="700" fill="#2A2A28">11 月中旬</text><text x="70" y="58" text-anchor="middle" fill="#77746C">黃仁勳辭職</text>
+      <circle cx="270" cy="165" r="7" fill="#6E7D70"/><line x1="270" y1="158" x2="270" y2="70" stroke="#DAD6CC"/>
+      <text x="270" y="38" text-anchor="middle" font-weight="700" fill="#2A2A28">11/16</text><text x="270" y="58" text-anchor="middle" fill="#77746C">BIS 宣布新規</text>
+      <circle cx="470" cy="165" r="7" fill="#6E7D70"/><line x1="470" y1="158" x2="470" y2="70" stroke="#DAD6CC"/>
+      <text x="470" y="38" text-anchor="middle" font-weight="700" fill="#2A2A28">11/19</text><text x="470" y="58" text-anchor="middle" fill="#77746C">新規生效、台積電停單</text>
+      <circle cx="720" cy="165" r="7" fill="#A2715C"/><line x1="720" y1="158" x2="720" y2="70" stroke="#DAD6CC"/>
+      <text x="720" y="38" text-anchor="middle" font-weight="700" fill="#2A2A28">11/23</text><text x="720" y="58" text-anchor="middle" fill="#77746C">黃仁勳復職，股價 +33%</text>
+      <circle cx="1010" cy="165" r="7" fill="#6E7D70"/><line x1="1010" y1="158" x2="1010" y2="70" stroke="#DAD6CC"/>
+      <text x="1010" y="38" text-anchor="middle" font-weight="700" fill="#2A2A28">11/26</text><text x="1010" y="58" text-anchor="middle" fill="#77746C">Nvidia 暫停東南亞出貨</text>
+      <!-- 下方 -->
+      <circle cx="170" cy="165" r="7" fill="#6E7D70"/><line x1="170" y1="172" x2="170" y2="250" stroke="#DAD6CC"/>
+      <text x="170" y="275" text-anchor="middle" font-weight="700" fill="#2A2A28">11/16</text><text x="170" y="295" text-anchor="middle" fill="#77746C">Megaspeed 刑事調查</text>
+      <circle cx="370" cy="165" r="7" fill="#6E7D70"/><line x1="370" y1="172" x2="370" y2="250" stroke="#DAD6CC"/>
+      <text x="370" y="275" text-anchor="middle" font-weight="700" fill="#2A2A28">11/17</text><text x="370" y="295" text-anchor="middle" fill="#77746C">新加坡發表聲明</text>
+      <circle cx="860" cy="165" r="7" fill="#5D6873"/><line x1="860" y1="172" x2="860" y2="250" stroke="#DAD6CC"/>
+      <text x="860" y="275" text-anchor="middle" font-weight="700" fill="#2A2A28">11/25–26</text><text x="860" y="295" text-anchor="middle" fill="#77746C">荷蘭反對 MATCH Act</text>
+      <circle cx="1080" cy="165" r="6" fill="#fff" stroke="#2A2A28" stroke-width="2"/>
+      <text x="1080" y="320" text-anchor="end" font-size="13" fill="#A2715C">12 月：國會決定 MATCH Act →</text>
+    </g>
+  </svg>
+  <div class="legend"><span class="lf">政策／企業動作</span><span class="li">黃仁勳事件</span></div>
+  <div class="src">來源：wiki/issues/美中半導體出口管制.md 時間軸（5 篇原文）</div>
+  <div class="foot"><span>15 分鐘看懂美中晶片管制</span><span>5</span></div>
+</section>
+
+<!-- 6 轉運風險 -->
+<section class="slide">
+  <div class="eyebrow">05 · 關鍵概念 ①</div>
+  <h2>轉運風險：為什麼美國要管新加坡？</h2>
+  <div class="grid2" style="grid-template-columns:1fr 1.25fr">
+    <div>
+      <span class="tag def">名詞</span>
+      <p><b>轉運風險（Diversion Risk）</b>：貨先合法賣到第三國，再被轉手或遠端租用，最後讓被禁止的對象用到。</p>
+      <p style="margin-top:14px">比喻：就像限制某人買酒，他就請朋友代買。管制者只好連「朋友」一起管。</p>
+      <p class="small muted" style="margin-top:14px">過去中國企業雖然不能直接進口最先進 GPU，但可以合法遠端租用東南亞資料中心的算力。</p>
+    </div>
+    <div class="card">
+      <h3>連鎖反應</h3>
+      <ul class="clean">
+        <li>美國發現第三國成為漏洞 <span class="tag fact">事實</span></li>
+        <li>BIS 將 5 國列為高轉運風險、加設許可 <span class="tag fact">事實</span></li>
+        <li>供應商暫停出貨或加強審查客戶 <span class="tag fact">事實</span></li>
+        <li>當地資料中心取得晶片的成本與時間上升 <span class="tag infer">推論</span></li>
+        <li>地主國被迫在「吸引投資」和「配合管制」之間表態 <span class="tag infer">推論</span></li>
+      </ul>
+    </div>
+  </div>
+  <div class="src">來源：wiki/concepts/轉運風險.md；Al Jazeera 2026-11-17、Reuters 2026-11-26</div>
+  <div class="foot"><span>15 分鐘看懂美中晶片管制</span><span>6</span></div>
+</section>
+
+<!-- 7 製程節點 -->
+<section class="slide">
+  <div class="eyebrow">05 · 關鍵概念 ②</div>
+  <h2>製程節點：管制的「劃線」依據</h2>
+  <div class="grid2" style="grid-template-columns:1fr 1.2fr">
+    <div>
+      <span class="tag def">名詞</span>
+      <p><b>製程節點</b>：晶片製造技術的世代，用奈米（nm）標示，<b>數字越小越先進</b>，同樣面積放更多電晶體，更快也更省電。</p>
+      <p style="margin-top:14px">比喻：像相機的畫素世代，新世代更清楚，但設備更貴、更難做。</p>
+      <p class="small muted" style="margin-top:14px">另外兩個常一起出現的名詞：<b>HBM</b>（高頻寬記憶體，讓 AI 處理大量資料）、<b>先進封裝</b>（把晶片和記憶體整合，提升算力）。</p>
+    </div>
+    <svg viewBox="0 0 560 330" width="560" height="330">
+      <g font-size="14">
+        <text x="0" y="22" font-weight="700" fill="#2A2A28">中國設計商在台積電能下單的範圍（據報）</text>
+        <rect x="0" y="50" width="250" height="250" rx="8" fill="#F0E3DC"/>
+        <text x="125" y="150" text-anchor="middle" font-size="26" font-weight="700" fill="#A2715C">16nm 以下</text>
+        <text x="125" y="180" text-anchor="middle" font-weight="700" fill="#A2715C">暫停（除非取得美國許可）</text>
+        <text x="125" y="212" text-anchor="middle" font-size="12.5" fill="#A2715C">多數領先 AI 晶片用 7nm 以下，</text>
+        <text x="125" y="232" text-anchor="middle" font-size="12.5" fill="#A2715C">也落在這一區</text>
+        <rect x="270" y="50" width="134" height="250" rx="8" fill="#E3E8E2"/>
+        <text x="337" y="165" text-anchor="middle" font-size="26" font-weight="700" fill="#6E7D70">28nm</text>
+        <text x="337" y="192" text-anchor="middle" font-size="13" fill="#6E7D70">一般可做</text>
+        <rect x="414" y="50" width="134" height="250" rx="8" fill="#E3E8E2"/>
+        <text x="481" y="165" text-anchor="middle" font-size="26" font-weight="700" fill="#6E7D70">40nm</text>
+        <text x="481" y="192" text-anchor="middle" font-size="13" fill="#6E7D70">一般可做</text>
+        <text x="0" y="325" font-size="12" fill="#77746C">← 越先進　　　　　　　　越成熟 →　28／40nm 仍須不使用 HBM 與先進封裝</text>
+      </g>
+    </svg>
+  </div>
+  <div class="src">來源：wiki/concepts/製程節點.md；Reuters 2026-11-19（消息人士，台積電未證實細節）</div>
+  <div class="foot"><span>15 分鐘看懂美中晶片管制</span><span>7</span></div>
+</section>
+
+<!-- 8 台積電 -->
+<section class="slide">
+  <div class="eyebrow">06 · 案例：台積電</div>
+  <h2>代工廠變成管制的「守門員」</h2>
+  <div class="grid2">
+    <div>
+      <p><span class="tag fact">事實</span> 過去台積電可以自己檢查中國客戶的晶片規格，判斷是否不受美國管制。11/19 新規生效後，這條路被取消，受影響的中國客戶<b>預設受管制</b>，要有許可才能下先進製程訂單。</p>
+      <p style="margin-top:12px"><span class="tag fact">事實</span> 台積電回應：「知悉並將遵守 BIS 新規」，不評論市場傳言。</p>
+    </div>
+    <div class="card">
+      <h3>據報台積電加強審查的項目</h3>
+      <table>
+        <tr><td>營運地點</td><td>母公司</td></tr>
+        <tr><td>大股東</td><td>封裝供應商</td></tr>
+        <tr><td>運輸路線</td><td>海外子公司、中間商下單</td></tr>
+      </table>
+      <p class="small muted" style="margin-top:10px">中間商範圍包括台灣、美國、歐洲、日本、東南亞的實體。</p>
+    </div>
+  </div>
+  <p style="margin-top:20px"><span class="tag infer">推論</span> 主管可以把這份清單當成自家客戶審查的參考：如果台積電要查到「客戶的股東和運輸路線」，下游供應商很可能也會被要求提供類似資料。</p>
+  <div class="src">來源：wiki/entities/TSMC.md；Reuters 2026-11-19</div>
+  <div class="foot"><span>15 分鐘看懂美中晶片管制</span><span>8</span></div>
+</section>
+
+<!-- 9 Nvidia -->
+<section class="slide">
+  <div class="eyebrow">07 · 案例：Nvidia</div>
+  <h2>出貨暫停，加上一場政治風暴</h2>
+  <div class="grid2">
+    <div class="card">
+      <span class="tag fact">事實</span>
+      <h3>供應鏈：暫停東南亞出貨</h3>
+      <p>據《金融時報》報導，Nvidia 要求 Dell、Supermicro 等夥伴暫停對馬來西亞、新加坡、泰國、印尼出貨伺服器。是否為暫時措施，報導說不明朗。</p>
+    </div>
+    <div class="card">
+      <span class="tag fact">事實</span>
+      <h3>治理：執行長辭職又復職</h3>
+      <p>黃仁勳承認與一名被美方指稱為中國間諜的女性有婚外情，11 月中旬辭職；11/23 董事會在川普公開介入後讓他復職。他預定接受眾議院 3 個委員會約談。</p>
+    </div>
+  </div>
+  <div class="card" style="margin-top:18px;background:var(--clay-l);border:none">
+    <span class="tag infer" style="background:#fff">推論</span>
+    <p>對主管的啟示：科技政策不只看法規條文，也會受到個人、政治與股市的影響。同一個月內，一家公司的執行長可以辭職又復職。規劃時要預留應變空間。</p>
+  </div>
+  <div class="src">來源：wiki/entities/Nvidia.md、Jensen_Huang.md；Reuters 2026-11-26、PBS/AP 2026-11-23、Al Jazeera 2026-11-17</div>
+  <div class="foot"><span>15 分鐘看懂美中晶片管制</span><span>9</span></div>
+</section>
+
+<!-- 10 盟友 -->
+<section class="slide">
+  <div class="eyebrow">08 · 下一個戰場</div>
+  <h2>盟友也被捲進來：MATCH Act</h2>
+  <div class="grid2">
+    <div>
+      <p><span class="tag fact">事實</span> 美國國會審議中的 <b>MATCH Act</b>：要求荷蘭、日本等盟友收緊對中國的晶片設備出口，否則美國將<b>直接管制盟友的設備</b>，包括 ASML 的 DUV 曝光機。國會預計 12 月決定。</p>
+      <p style="margin-top:12px"><span class="tag fact">事實</span> 荷蘭貿易部長：「我們不會只是被告知該怎麼做。」法案若通過，將要求美方不要執行，並和歐盟、德、法合作阻擋。</p>
+    </div>
+    <div class="card">
+      <span class="tag def">名詞</span>
+      <h3>阻斷法令（EU Blocking Statute）</h3>
+      <p>歐盟禁止企業遵守特定外國法規的工具。學者建議歐盟可考慮動用，但也提醒：完全不理會 MATCH Act 的前提，是歐洲準備好跟美國打一場大規模貿易衝突。</p>
+      <p class="small muted" style="margin-top:8px">ASML 預估今年約 20% 營收來自中國。</p>
+    </div>
+  </div>
+  <div class="src">來源：wiki/concepts/阻斷法令.md、entities/Netherlands.md；Reuters 2026-11-26</div>
+  <div class="foot"><span>15 分鐘看懂美中晶片管制</span><span>10</span></div>
+</section>
+
+<!-- 11 對台灣企業 -->
+<section class="slide">
+  <div class="eyebrow">09 · 對我們的意涵</div>
+  <h2>台灣企業該注意的三件事</h2>
+  <p class="small muted" style="margin-bottom:16px">本頁皆為整理者依上述事實所做的<span class="tag infer" style="margin:0 4px">推論</span>，非原文報導內容。</p>
+  <div class="grid3">
+    <div class="card"><h3>① 認識「客戶的客戶」</h3><p>出貨到東南亞不再只是商業決定。要能回答：最終使用者是誰？母公司在哪？台積電的審查清單是很好的參考。</p></div>
+    <div class="card"><h3>② 交期與合規成本上升</h3><p>Nvidia 選擇整區暫停出貨，代表大廠寧可延遲也不願冒險。下游廠商的訂單排程與庫存要預留緩衝。</p></div>
+    <div class="card"><h3>③ 政治變數要納入規劃</h3><p>12 月國會的 MATCH Act、黃仁勳的國會約談，都可能再改變規則。法規以外，也要追蹤華府動態。</p></div>
+  </div>
+  <div class="foot"><span>15 分鐘看懂美中晶片管制</span><span>11</span></div>
+</section>
+
+<!-- 12 觀察指標 -->
+<section class="slide">
+  <div class="eyebrow">10 · 接下來看什麼</div>
+  <h2>未來 1–3 個月的觀察指標</h2>
+  <table>
+    <tr><th style="width:26%">觀察點</th><th style="width:16%">時間</th><th>為什麼重要</th></tr>
+    <tr><td><b>MATCH Act 是否通過</b></td><td>2026-12</td><td>決定荷蘭、日本設備商是否被迫跟進，以及歐洲是否反制</td></tr>
+    <tr><td><b>黃仁勳國會約談</b></td><td>11/23 報導稱「下週」</td><td>可能揭露更多晶片轉運細節，影響 Nvidia 與監管態度</td></tr>
+    <tr><td><b>Nvidia 是否恢復東南亞出貨</b></td><td>未定</td><td>判斷暫停是「整理合規」還是「長期斷供」</td></tr>
+    <tr><td><b>Megaspeed 刑事調查</b></td><td>進行中</td><td>若起訴，可能牽動更多夥伴與資料中心</td></tr>
+    <tr><td><b>中國反制措施</b></td><td>未定</td><td>中國曾警告反制 MATCH Act，具體措施尚未出現</td></tr>
+  </table>
+  <div class="src">來源：wiki/issues/美中半導體出口管制.md「待定」項目與各實體頁</div>
+  <div class="foot"><span>15 分鐘看懂美中晶片管制</span><span>12</span></div>
+</section>
+
+<!-- 13 重點回顧 -->
+<section class="slide cover">
+  <div class="eyebrow">重點回顧</div>
+  <h1 style="font-size:40px">美國從出貨、算力、代工三個環節<br>收緊對中晶片管制，<br>合規責任正往供應鏈下游移動。</h1>
+  <div class="rule"></div>
+  <p class="muted">三件事帶走：轉運風險是什麼 ・ 製程節點怎麼劃線 ・ 12 月盯 MATCH Act</p>
+</section>
+
+<!-- 14 方法說明 -->
+<section class="slide">
+  <div class="eyebrow">附錄 · 這份簡報怎麼做的</div>
+  <h2>資料來源與製作流程</h2>
+  <div class="grid2" style="grid-template-columns:1.1fr 1fr">
+    <div class="card">
+      <h3>5 篇原始報導</h3>
+      <ul class="clean small">
+        <li>Reuters 2026-11-26｜荷蘭要求美國不要執行 MATCH Act</li>
+        <li>Al Jazeera 2026-11-17｜美國封鎖中國遠端使用 AI 晶片</li>
+        <li>Reuters 2026-11-19｜台積電收緊中國 AI 晶片訂單</li>
+        <li>PBS/AP 2026-11-23｜Nvidia 董事會讓黃仁勳復職</li>
+        <li>Reuters 2026-11-26｜Nvidia 暫停對東南亞 4 國出貨</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>LLM Wiki 製作流程</h3>
+      <p class="small">新聞原文存檔（不可修改）→ AI 依規範整理成議題、實體、概念頁 → 自動檢查（斷鏈、字數、來源數）→ 交叉查證 → 以 wiki 為唯一來源產生簡報 → 逐項核對數字。</p>
+      <p class="small muted" style="margin-top:8px">完整流程圖與檢查紀錄見作業說明頁。</p>
+    </div>
+  </div>
+  <div class="foot"><span>15 分鐘看懂美中晶片管制</span><span>14</span></div>
+</section>
+
+</div>
+<div id="bar"></div>
+<div id="hint">← → 換頁 · F 全螢幕</div>
+<script>
+  // 投影片切換與縮放
+  const slides = [...document.querySelectorAll('.slide')];
+  const stage = document.getElementById('stage');
+  const bar = document.getElementById('bar');
+  let cur = Math.max(0, Math.min(slides.length - 1, (parseInt(location.hash.slice(1)) || 1) - 1));
+  function fit(){ const s = Math.min(innerWidth / 1280, innerHeight / 720); stage.style.transform = `translate(-50%,-50%) scale(${s})`; }
+  function show(i){
+    cur = Math.max(0, Math.min(slides.length - 1, i));
+    slides.forEach((el, k) => el.classList.toggle('active', k === cur));
+    bar.style.width = ((cur + 1) / slides.length * 100) + '%';
+    history.replaceState(null, '', '#' + (cur + 1));
+  }
+  addEventListener('keydown', e => {
+    if (['ArrowRight','PageDown',' ','Enter'].includes(e.key)) { e.preventDefault(); show(cur + 1); }
+    if (['ArrowLeft','PageUp','Backspace'].includes(e.key)) { e.preventDefault(); show(cur - 1); }
+    if (e.key === 'Home') show(0);
+    if (e.key === 'End') show(slides.length - 1);
+    if (e.key === 'f' || e.key === 'F') document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen();
+  });
+  addEventListener('click', e => { if (e.target.closest('a')) return; show(cur + (e.clientX > innerWidth / 2 ? 1 : -1)); });
+  addEventListener('resize', fit);
+  fit(); show(cur);
+</script>
+</body>
+</html>

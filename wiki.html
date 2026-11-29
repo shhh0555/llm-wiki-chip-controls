@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LLM Wiki｜國際科技情勢</title>
+<style>
+  :root{--bg:#F3F1EC;--paper:#fff;--ink:#2A2A28;--muted:#77746C;--line:#DAD6CC;--sage:#6E7D70;--slate:#5D6873;--clay:#A2715C;--sand:#EFEBE3}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:"PingFang TC","Noto Sans TC","Heiti TC",system-ui,sans-serif;color:var(--ink);background:var(--bg);line-height:1.8;font-size:15.5px;display:grid;grid-template-columns:270px 1fr;min-height:100vh}
+  nav{background:var(--paper);border-right:1px solid var(--line);padding:24px 20px;position:sticky;top:0;height:100vh;overflow:auto}
+  nav h1{font-size:17px;margin-bottom:4px}
+  nav .sub{font-size:12px;color:var(--muted);margin-bottom:16px}
+  nav h2{font-size:12px;letter-spacing:.12em;color:var(--sage);margin:16px 0 4px}
+  nav a{display:block;color:var(--ink);text-decoration:none;font-size:14px;padding:2px 8px;border-radius:5px}
+  nav a:hover,nav a.on{background:var(--sand)}
+  nav .home{margin-top:20px;font-size:13px;color:var(--slate)}
+  main{padding:40px 48px 80px;max-width:900px}
+  main h1{font-size:28px;margin-bottom:14px}
+  main h2{font-size:19px;margin:28px 0 10px;padding-left:10px;border-left:4px solid var(--sage)}
+  main h3{font-size:16px;margin:18px 0 6px}
+  main p,main li{margin-bottom:6px}
+  main ul,main ol{padding-left:1.4em}
+  main blockquote{background:var(--paper);border-left:3px solid var(--clay);padding:10px 16px;margin:10px 0;border-radius:0 8px 8px 0}
+  main a{color:var(--slate)}
+  main a.wl{color:var(--sage);font-weight:600;text-decoration:none;border-bottom:1px dotted var(--sage)}
+  main table{border-collapse:collapse;width:100%;background:var(--paper);font-size:14px;margin:10px 0}
+  main th,main td{border:1px solid var(--line);padding:6px 10px;text-align:left}
+  main code{font-family:"SF Mono",Menlo,monospace;font-size:.86em;background:var(--sand);padding:1px 5px;border-radius:3px}
+  main pre{background:var(--paper);border:1px solid var(--line);padding:12px;border-radius:8px;overflow:auto;font-size:13px}
+  .meta{background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:10px 14px;font-size:13px;color:var(--muted);margin-bottom:18px}
+  .meta b{color:var(--ink);font-weight:600}
+  @media (max-width:760px){body{grid-template-columns:1fr}nav{position:static;height:auto}}
+</style>
+</head>
+<body>
+<nav id="nav"><h1>LLM Wiki</h1><div class="sub">國際科技情勢 · 美中晶片管制</div></nav>
+<main id="main">載入中…</main>
+<script src="https://cdn.jsdelivr.net/npm/marked@12/marked.min.js"></script>
+<script>
+  // 簡易 Wiki 瀏覽器：讀取 Markdown，將 [[頁面]] 轉成可點連結
+  let PAGES = {};
+  const main = document.getElementById('main'), nav = document.getElementById('nav');
+
+  async function init(){
+    PAGES = await (await fetch('wiki/pages.json')).json();
+    const groups = {issues:'議題 Issues', entities:'實體 Entities', concepts:'概念 Concepts', syntheses:'專題 Syntheses'};
+    let html = '<a href="#index">📑 總目錄 index</a><a href="#log">📝 變更日誌 log</a>';
+    for (const [g, label] of Object.entries(groups)) {
+      const names = Object.keys(PAGES).filter(n => PAGES[n].startsWith(g + '/')).sort();
+      if (!names.length) continue;
+      html += `<h2>${label}</h2>` + names.map(n => `<a href="#${encodeURIComponent(n)}">${n}</a>`).join('');
+    }
+    html += '<a class="home" href="./">← 回作業首頁</a>';
+    nav.insertAdjacentHTML('beforeend', html);
+    addEventListener('hashchange', route); route();
+  }
+
+  function route(){
+    const h = decodeURIComponent(location.hash.slice(1) || 'index');
+    if (h.startsWith('raw:')) return load(h.slice(4), true);
+    const path = h === 'index' ? 'index.md' : h === 'log' ? 'log.md' : PAGES[h];
+    if (!path) { main.innerHTML = `<h1>找不到頁面：${h}</h1>`; return; }
+    load('wiki/' + path, false, h);
+  }
+
+  async function load(path, isRaw, name){
+    let md = await (await fetch(path)).text();
+    let meta = '';
+    // 抽出 frontmatter
+    const fm = md.match(/^---\n([\s\S]*?)\n---\n/);
+    if (fm) {
+      meta = '<div class="meta">' + fm[1].split('\n').map(l => { const i = l.indexOf(':'); return `<b>${l.slice(0,i)}</b>：${l.slice(i+1)}`; }).join('　') + '</div>';
+      md = md.slice(fm[0].length);
+    }
+    // [[頁面]] → 連結
+    md = md.replace(/\[\[([^\]]+)\]\]/g, (_, n) => PAGES[n] || n === 'index' ? `<a class="wl" href="#${encodeURIComponent(n)}">${n}</a>` : n);
+    // ../../raw/... → 在瀏覽器內開原文
+    md = md.replace(/\]\(\.\.\/\.\.\/(raw\/[^)]+)\)/g, (_, p) => `](#raw:${encodeURIComponent(p)})`);
+    main.innerHTML = meta + marked.parse(md);
+    document.querySelectorAll('nav a').forEach(a => a.classList.toggle('on', decodeURIComponent(a.hash.slice(1)) === name));
+    scrollTo(0, 0);
+  }
+  init();
+</script>
+</body>
+</html>

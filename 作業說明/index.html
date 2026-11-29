@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>作業說明｜LLM Wiki：國際科技情勢（美中晶片管制）</title>
+<style>
+  :root{--bg:#F3F1EC;--paper:#fff;--ink:#2A2A28;--muted:#77746C;--line:#DAD6CC;--sage:#6E7D70;--sage-l:#E3E8E2;--slate:#5D6873;--slate-l:#E2E6EA;--clay:#A2715C;--clay-l:#F0E3DC;--sand:#EFEBE3}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:"PingFang TC","Noto Sans TC","Heiti TC",system-ui,sans-serif;color:var(--ink);background:var(--bg);line-height:1.8;font-size:16px;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:980px;margin:0 auto;padding:48px 28px 80px}
+  header{border-bottom:2px solid var(--ink);padding-bottom:16px;margin-bottom:28px}
+  .kicker{font-size:13px;letter-spacing:.14em;color:var(--sage);font-weight:700}
+  h1{font-size:30px;line-height:1.35;margin:6px 0}
+  h2{font-size:22px;margin:40px 0 14px;padding-left:12px;border-left:4px solid var(--sage)}
+  h3{font-size:17px;margin:18px 0 6px}
+  p{margin-bottom:10px} ul,ol{margin:0 0 10px 1.4em}
+  a{color:var(--slate)}
+  code{font-family:"SF Mono",Menlo,monospace;font-size:.86em;background:var(--sand);padding:1px 6px;border-radius:4px}
+  .muted{color:var(--muted)} .small{font-size:14px}
+  .links{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:18px 0}
+  .links a{display:block;background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:16px 18px;text-decoration:none;color:var(--ink)}
+  .links a b{display:block;font-size:17px}
+  .links a span{font-size:13px;color:var(--muted)}
+  .box{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:16px 20px;margin:12px 0}
+  table{border-collapse:collapse;width:100%;background:var(--paper);border-radius:10px;overflow:hidden;font-size:14.5px;margin:10px 0}
+  th,td{border-bottom:1px solid var(--line);padding:9px 12px;text-align:left;vertical-align:top;line-height:1.6}
+  th{background:var(--sand);font-size:13px;letter-spacing:.05em}
+  .ok{color:var(--sage);font-weight:700} .ng{color:var(--clay);font-weight:700}
+  figure{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:18px;margin:14px 0}
+  figure svg{width:100%;height:auto;display:block}
+  figcaption{font-size:13px;color:var(--muted);text-align:center;margin-top:6px}
+  .qa{background:var(--paper);border-left:4px solid var(--clay);border-radius:0 10px 10px 0;padding:14px 20px;margin:12px 0}
+  .qa b.q{display:block;color:var(--clay);margin-bottom:4px}
+  svg text{font-family:"PingFang TC","Noto Sans TC",sans-serif}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="kicker">作業 · 用 LLM Wiki 做一份教學 HTML 簡報</div>
+  <h1>國際科技情勢 LLM Wiki：<br>15 分鐘看懂美中晶片管制</h1>
+  <p class="muted">LLM Wiki 作業 ｜ 2026-11-29</p>
+</header>
+
+<div class="links">
+  <a href="../slides/主管簡報/index.html"><b>教學 HTML 簡報 →</b><span>14 頁，← → 換頁</span></a>
+  <a href="../wiki.html"><b>LLM Wiki 瀏覽 →</b><span>1 議題、14 實體、3 概念</span></a>
+  <a href="../AGENTS.md"><b>AGENTS.md →</b><span>Wiki 維護規範（Schema）</span></a>
+</div>
+
+<!-- 1 -->
+<h2>一、LLM Wiki 主題與簡介</h2>
+<p><b>主題：國際科技供應鏈與地緣經濟，第一條主軸為「美中半導體出口管制」。</b></p>
+<p>這個 Wiki 把國際新聞原文交給 AI，依固定規範編譯成四類互相連結的頁面：<b>議題</b>（事件主軸與時間軸）、<b>實體</b>（國家、機構、企業、人物）、<b>概念</b>（背後的結構性機制）、<b>專題</b>（深度分析）。原文存在 <code>raw/</code>，只增不改；Wiki 的每一句敘述都附原文連結，可以回頭核對。</p>
+<table>
+  <tr><th style="width:16%">項目</th><th style="width:10%">數量</th><th>內容</th></tr>
+  <tr><td>Ingest 原文</td><td>5 篇</td><td>Reuters ×3、Al Jazeera ×1、PBS/AP ×1（2026-11-17 至 11-26）</td></tr>
+  <tr><td>議題頁</td><td>1</td><td>美中半導體出口管制（時間軸 13 筆）</td></tr>
+  <tr><td>實體頁</td><td>14</td><td>BIS、TSMC、Nvidia、ASML、Megaspeed、Dell、Supermicro、Jensen_Huang、Donald_Trump、US_Congress、US_DOJ、China、Singapore、Netherlands</td></tr>
+  <tr><td>概念頁</td><td>3</td><td>轉運風險、製程節點、阻斷法令</td></tr>
+</table>
+
+<!-- 2 -->
+<h2>二、需求摘要（先討論、後生成）</h2>
+<p>動手前先和 AI 討論、確認以下需求，再開始生成：</p>
+<table>
+  <tr><th style="width:22%">面向</th><th>決定</th></tr>
+  <tr><td>受眾</td><td>公司主管：不熟悉半導體與國際政治，時間有限，需要知道「這件事跟公司有什麼關係」</td></tr>
+  <tr><td>目標</td><td>15 分鐘內理解美中晶片管制的現況、關鍵角色、兩個核心概念，以及接下來該觀察什麼</td></tr>
+  <tr><td>範圍</td><td>聚焦單一議題深挖（不同時涵蓋總體金融），補入企業實際受衝擊與台灣（台積電）角度</td></tr>
+  <tr><td>準確性要求</td><td>只寫原文有的事實；推論必須標示；單一來源的重大指控要找第二來源；數字要能追溯</td></tr>
+  <tr><td>格式</td><td>HTML 簡報、低彩度設計；每頁標示「事實／推論／名詞」三種標籤，並附來源</td></tr>
+  <tr><td>Wiki 規範</td><td>先討論模板與命名規則（例如來源路徑層級、實體一律用英文檔名），寫成 <a href="../AGENTS.md">AGENTS.md</a> 後才開始 ingest</td></tr>
+</table>
+
+<!-- 3 -->
+<h2>三、Loop / Graph 設計</h2>
+<figure>
+<svg viewBox="0 0 940 560" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#77746C"/></marker>
+    <marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#A2715C"/></marker>
+  </defs>
+  <g font-size="13">
+    <!-- 區塊標題 -->
+    <text x="10" y="22" font-size="14" font-weight="700" fill="#6E7D70">A. Wiki 建置迴圈（每篇新聞跑一次，共 5 次）</text>
+    <text x="90" y="330" font-size="14" font-weight="700" fill="#5D6873">B. 簡報生成迴圈</text>
+
+    <!-- A 列節點 -->
+    <rect x="10" y="50" width="120" height="58" rx="8" fill="#EFEBE3"/><text x="70" y="75" text-anchor="middle" font-weight="700">① 取得資料</text><text x="70" y="95" text-anchor="middle" font-size="11.5" fill="#77746C">搜尋新聞</text>
+    <rect x="160" y="50" width="120" height="58" rx="8" fill="#EFEBE3"/><text x="220" y="75" text-anchor="middle" font-weight="700">② 篩選來源</text><text x="220" y="95" text-anchor="middle" font-size="11.5" fill="#77746C">可信度、相關性</text>
+    <rect x="310" y="50" width="120" height="58" rx="8" fill="#EFEBE3"/><text x="370" y="75" text-anchor="middle" font-weight="700">③ 存原文</text><text x="370" y="95" text-anchor="middle" font-size="11.5" fill="#77746C">raw/ 唯讀</text>
+    <rect x="460" y="50" width="130" height="58" rx="8" fill="#EFEBE3"/><text x="525" y="75" text-anchor="middle" font-weight="700">④ 萃取＋查 Wiki</text><text x="525" y="95" text-anchor="middle" font-size="11.5" fill="#77746C">新建 or 更新</text>
+    <rect x="620" y="50" width="120" height="58" rx="8" fill="#2A2A28"/><text x="680" y="75" text-anchor="middle" font-weight="700" fill="#fff">⑤ 寫入頁面</text><text x="680" y="95" text-anchor="middle" font-size="11.5" fill="#cfcac0">LLM 生成</text>
+    <!-- 檢查節點（菱形） -->
+    <polygon points="830,40 890,79 830,118 770,79" fill="#F0E3DC" stroke="#A2715C"/><text x="830" y="76" text-anchor="middle" font-weight="700" fill="#A2715C">⑥ lint</text><text x="830" y="93" text-anchor="middle" font-size="11" fill="#A2715C">自動檢查</text>
+    <polygon points="830,160 890,199 830,238 770,199" fill="#F0E3DC" stroke="#A2715C"/><text x="830" y="196" text-anchor="middle" font-weight="700" fill="#A2715C">⑦ 交叉</text><text x="830" y="213" text-anchor="middle" font-size="11" fill="#A2715C">查證</text>
+
+    <!-- A 連線 -->
+    <g stroke="#77746C" stroke-width="1.5" fill="none" marker-end="url(#a)">
+      <line x1="130" y1="79" x2="158" y2="79"/><line x1="280" y1="79" x2="308" y2="79"/>
+      <line x1="430" y1="79" x2="458" y2="79"/><line x1="590" y1="79" x2="618" y2="79"/>
+      <line x1="740" y1="79" x2="768" y2="79"/>
+      <line x1="830" y1="118" x2="830" y2="158"/>
+    </g>
+    <text x="838" y="143" font-size="11.5" fill="#6E7D70">通過</text>
+    <!-- 退回迴圈 -->
+    <g stroke="#A2715C" stroke-width="1.5" fill="none" stroke-dasharray="5 3" marker-end="url(#r)">
+      <path d="M830,40 C830,8 680,8 680,48"/>
+      <path d="M770,199 C700,199 680,160 680,110"/>
+    </g>
+    <text x="700" y="16" font-size="11.5" fill="#A2715C">失敗 → 修正後重跑</text>
+    <text x="590" y="170" font-size="11.5" fill="#A2715C">新資料推翻舊頁</text>
+    <text x="590" y="186" font-size="11.5" fill="#A2715C">→ 更正＋log fix</text>
+    <!-- 下一篇 -->
+    <g stroke="#6E7D70" stroke-width="1.5" fill="none" marker-end="url(#a)">
+      <path d="M830,238 L830,262 L70,262 L70,110"/>
+    </g>
+    <text x="300" y="256" font-size="11.5" fill="#6E7D70">下一篇新聞（未滿 5 篇時繼續）</text>
+    <!-- 進入 B -->
+    <g stroke="#2A2A28" stroke-width="1.8" fill="none" marker-end="url(#a)">
+      <path d="M890,199 L920,199 L920,290 L70,290 L70,348"/>
+    </g>
+    <text x="700" y="284" font-size="11.5" fill="#2A2A28">5 篇完成 → 進入簡報</text>
+
+    <!-- B 列 -->
+    <rect x="10" y="350" width="120" height="58" rx="8" fill="#E2E6EA"/><text x="70" y="375" text-anchor="middle" font-weight="700">⑧ 定受眾大綱</text><text x="70" y="395" text-anchor="middle" font-size="11.5" fill="#77746C">讀 index.md</text>
+    <rect x="160" y="350" width="130" height="58" rx="8" fill="#2A2A28"/><text x="225" y="375" text-anchor="middle" font-weight="700" fill="#fff">⑨ 產生簡報</text><text x="225" y="395" text-anchor="middle" font-size="11.5" fill="#cfcac0">只用 Wiki 內容</text>
+    <polygon points="380,340 440,379 380,418 320,379" fill="#F0E3DC" stroke="#A2715C"/><text x="380" y="376" text-anchor="middle" font-weight="700" fill="#A2715C">⑩ 事實</text><text x="380" y="393" text-anchor="middle" font-size="11" fill="#A2715C">核對</text>
+    <polygon points="530,340 590,379 530,418 470,379" fill="#F0E3DC" stroke="#A2715C"/><text x="530" y="376" text-anchor="middle" font-weight="700" fill="#A2715C">⑪ 版面</text><text x="530" y="393" text-anchor="middle" font-size="11" fill="#A2715C">截圖</text>
+    <rect x="630" y="350" width="120" height="58" rx="8" fill="#E3E8E2"/><text x="690" y="375" text-anchor="middle" font-weight="700">⑫ 發布</text><text x="690" y="395" text-anchor="middle" font-size="11.5" fill="#77746C">GitHub Pages</text>
+    <g stroke="#77746C" stroke-width="1.5" fill="none" marker-end="url(#a)">
+      <line x1="130" y1="379" x2="158" y2="379"/><line x1="290" y1="379" x2="318" y2="379"/>
+      <line x1="440" y1="379" x2="468" y2="379"/><line x1="590" y1="379" x2="628" y2="379"/>
+    </g>
+    <g stroke="#A2715C" stroke-width="1.5" fill="none" stroke-dasharray="5 3" marker-end="url(#r)">
+      <path d="M380,418 C380,452 225,452 225,410"/>
+      <path d="M530,418 C530,470 225,470 225,410"/>
+    </g>
+    <text x="250" y="482" font-size="11.5" fill="#A2715C">數字找不到出處／版面跑掉 → 回 ⑨ 重新生成</text>
+
+    <!-- 圖例 -->
+    <rect x="10" y="510" width="14" height="14" rx="3" fill="#2A2A28"/><text x="30" y="522" font-size="12" fill="#77746C">LLM 生成節點（最容易出錯）</text>
+    <polygon points="230,510 238,517 230,524 222,517" fill="#F0E3DC" stroke="#A2715C"/><text x="246" y="522" font-size="12" fill="#77746C">檢查節點（程式或人工）</text>
+    <line x1="410" y1="517" x2="440" y2="517" stroke="#A2715C" stroke-dasharray="5 3" stroke-width="1.5"/><text x="448" y="522" font-size="12" fill="#77746C">退回重做的迴圈</text>
+  </g>
+</svg>
+<figcaption>Workflow 流程圖：兩個迴圈，4 個檢查節點（⑥⑦⑩⑪）</figcaption>
+</figure>
+
+<h3>哪些步驟會重複執行？</h3>
+<ul>
+  <li><b>①→⑦ 整段</b>：每篇新聞跑一次，本次共 5 次（第 3–5 篇以 batch 方式一起處理）。</li>
+  <li><b>⑤⇄⑥</b>：寫入後立刻跑 <code>tools/lint.py</code>，有問題就修正再跑，直到全部通過。</li>
+  <li><b>⑨⇄⑩⑪</b>：簡報生成後跑 <code>tools/check_slides.py</code> 核對數字，再逐頁截圖看版面，失敗就回去改。</li>
+</ul>
+<h3>哪些地方需要檢查或重新生成？</h3>
+<table>
+  <tr><th style="width:16%">檢查節點</th><th style="width:40%">檢查什麼</th><th>由誰檢查</th></tr>
+  <tr><td>⑥ lint</td><td>斷鏈、來源檔存在、摘要 ≤150 字、source_count 正確、推論只在第 4 節、raw 是否都進 log</td><td>程式（<code>tools/lint.py</code>）</td></tr>
+  <tr><td>⑦ 交叉查證</td><td>新來源是否推翻舊頁內容；單一來源的重大指控是否有第二來源</td><td>AI 搜尋＋比對</td></tr>
+  <tr><td>⑩ 事實核對</td><td>簡報中每個數字與日期，是否能在 raw 或 wiki 找到</td><td>程式（<code>tools/check_slides.py</code>）</td></tr>
+  <tr><td>⑪ 版面</td><td>文字溢出、圖表位置</td><td>無頭瀏覽器截圖＋人工看</td></tr>
+</table>
+<h3>為什麼這樣設計？</h3>
+<ul>
+  <li><b>原文唯讀（③）</b>：每句話都要能追回原文，所以原文不能被 AI 改動。</li>
+  <li><b>簡報只能用 Wiki（⑨）</b>：簡報不直接上網找資料，避免把沒經過 ⑥⑦ 檢查的內容帶進來。</li>
+  <li><b>數量類規則交給程式</b>：字數、計數、連結這類規則，LLM 常算錯，程式不會錯；判斷類工作（新聞有沒有推翻舊資訊）才交給 AI。</li>
+</ul>
+
+<!-- 4 -->
+<h2>四、一次實際執行的檢查紀錄</h2>
+<p class="muted small">以下全部是本次建置過程中真的發生的問題，依流程節點排列。</p>
+<table>
+  <tr><th style="width:13%">節點</th><th style="width:47%">發生什麼事</th><th>檢查結果與處理</th></tr>
+  <tr><td>① 取得資料</td><td>AI 推薦新聞時說「BIS 新規 11/19 生效」，但這個日期來自搜尋結果的其他網站摘要，當時存進 raw 的 Al Jazeera 原文沒有提到</td><td class="ng">未寫入 Wiki。等到 Reuters 11/19 原文 ingest 後，有了出處才寫入</td></tr>
+  <tr><td>③ 存原文</td><td>(a) 建立規範檔時，剪貼簿只有一句指令，不是全文<br>(b) 存第 3–5 篇時，新聞內文的 halt、shut down 等字被電腦安全規則誤判成關機指令而擋下</td><td>(a) 存檔前先檢查內容，發現不對就停下<br>(b) 不繞過安全規則，改用專門的寫檔工具</td></tr>
+  <tr><td>⑤ 寫入</td><td>第 2 篇 ingest 後，議題頁「現況摘要」寫了 166 字（上限 150）</td><td class="ng">程式數字數抓到 → 縮為 145 字。第 5 篇後為 150 字，通過</td></tr>
+  <tr><td>⑤ 寫入</td><td>PBS 標題寫黃仁勳「復任執行長暨董事長」，內文卻說董事長是 Harvey C. Jones</td><td>採內文，並在實體頁註明兩者不一致</td></tr>
+  <tr><td>⑥ lint</td><td>batch 寫入後第一次執行：<code>Megaspeed</code>、<code>Jensen_Huang</code> 的 source_count 寫 3，實際只引用 2 篇</td><td class="ng">2 個問題 → 修正 → 重跑 <span class="ok">全部通過 ✓</span></td></tr>
+  <tr><td>⑦ 交叉查證</td><td>Wiki 寫「前執行長黃仁勳」。搜尋第二來源時發現 PBS（11/23）、Reuters（11/26）都報導他已經<b>復職</b></td><td class="ng">舊資訊已過時 → 更正 Nvidia 頁，新建 Jensen_Huang 頁，log 記一筆 fix</td></tr>
+  <tr><td>⑩ 事實核對</td><td>第一次執行：25 個數字中有 10 個找不到出處。其中 8 個是章節編號等版面數字；<b>2 個是 AI 自己切出來的製程區間</b>（「8–16nm」「17–27nm」），原文沒有這樣分</td><td class="ng">修改製程圖，只用原文出現的門檻（16nm、28nm、40nm），並排除版面數字 → 重跑 <span class="ok">13/13 有出處 ✓</span></td></tr>
+  <tr><td>⑪ 版面</td><td>以無頭瀏覽器截取第 2、3、5、7、8、12 頁</td><td class="ok">無溢出 ✓</td></tr>
+</table>
+
+<!-- 5 -->
+<h2>五、反思</h2>
+<div class="qa">
+  <b class="q">Q1　哪一個節點最常出錯？</b>
+  <p><b>⑤「寫入頁面」</b>，也就是 LLM 生成的節點。本次 3 個錯誤都出在這裡：摘要超過字數、兩個 source_count 算錯。第二常出錯的是另一個生成節點 ⑨「產生簡報」，AI 自己切出原文沒有的數字區間。共通點是：<b>LLM 很會寫，但不擅長「數數」和「克制不補資訊」</b>。</p>
+</div>
+<div class="qa">
+  <b class="q">Q2　發現問題後，把檢查往前移到哪一個步驟？</b>
+  <ul>
+    <li><b>格式檢查</b>：原本打算做完簡報前再整體看一次，後來改成<b>每次寫入後立刻跑 lint（⑥）</b>。錯誤在一篇新聞的範圍內就被抓到，不會累積到簡報裡。</li>
+    <li><b>來源檢查</b>：從「寫完再核對」往前移到<b>萃取階段（④）</b>：只有已經存進 raw 的原文能被引用，搜尋結果的摘要一律不能用。</li>
+    <li><b>時效檢查</b>：交叉查證（⑦）放在進入簡報之前，而不是發布之後。黃仁勳復職就是在這一步抓到的；如果放到最後，簡報會寫錯一位執行長的身分。</li>
+  </ul>
+</div>
+<div class="qa">
+  <b class="q">Q3　有沒有因此修改 workflow / graph？為什麼？</b>
+  <p><b>有，新增了 3 個節點：</b>⑥ lint、⑦ 交叉查證、⑩ 簡報事實核對。最初的流程只有「取得 → 整理 → 產生」一條直線。</p>
+  <ul>
+    <li><b>新增 ⑥⑩（程式檢查）</b>：同一類錯誤（字數、計數、找不到出處的數字）只靠提醒 AI 會反覆出現，寫成程式之後每次都能穩定抓到。</li>
+    <li><b>新增 ⑦（交叉查證）</b>：新聞會過時，但 Wiki 頁面不會自己更新。每加一篇新來源，都要回頭確認舊頁有沒有被推翻。</li>
+    <li><b>⑥⑦⑩ 都有退回的迴圈</b>：檢查失敗就回到生成節點重做，而不是在最後的成品上手動修補，這樣錯誤會留在 log 裡，可以追溯。</li>
+  </ul>
+</div>
+
+<h2>六、檔案結構</h2>
+<pre class="box small" style="font-family:'SF Mono',Menlo,monospace;white-space:pre;overflow:auto;line-height:1.6">news-wiki/
+├── AGENTS.md / CLAUDE.md     Wiki 維護規範（模板、命名、Ingest 流程、準確性守則）
+├── raw/2026-11/              5 篇原文（公開版僅保留出處，全文因版權不公開）
+├── wiki/
+│   ├── index.md  log.md      總目錄、變更日誌
+│   ├── issues/               1 議題
+│   ├── entities/             14 實體
+│   └── concepts/             3 概念
+├── tools/
+│   ├── lint.py               ⑥ Wiki 健康檢查
+│   └── check_slides.py       ⑩ 簡報事實核對
+├── slides/主管簡報/           教學 HTML 簡報
+└── 作業說明/                  本頁</pre>
+
+</div>
+</body>
+</html>

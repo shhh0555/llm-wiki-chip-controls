@@ -1,0 +1,20 @@
+{
+ "製程節點": "concepts/製程節點.md",
+ "轉運風險": "concepts/轉運風險.md",
+ "阻斷法令": "concepts/阻斷法令.md",
+ "美中半導體出口管制": "issues/美中半導體出口管制.md",
+ "ASML": "entities/ASML.md",
+ "Singapore": "entities/Singapore.md",
+ "Supermicro": "entities/Supermicro.md",
+ "US_DOJ": "entities/US_DOJ.md",
+ "China": "entities/China.md",
+ "Megaspeed": "entities/Megaspeed.md",
+ "TSMC": "entities/TSMC.md",
+ "Dell": "entities/Dell.md",
+ "US_Congress": "entities/US_Congress.md",
+ "Nvidia": "entities/Nvidia.md",
+ "Netherlands": "entities/Netherlands.md",
+ "Donald_Trump": "entities/Donald_Trump.md",
+ "BIS": "entities/BIS.md",
+ "Jensen_Huang": "entities/Jensen_Huang.md"
+}
